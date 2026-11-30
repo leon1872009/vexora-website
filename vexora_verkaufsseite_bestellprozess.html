@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vexora – Webdesign, Pakete &amp; Online-Bestellung</title>
+    <style>
+        /* =====================================================================
+           VEXORA FARB- & FLÄCHENKONZEPT (OHNE REINES WEISS #ffffff AUF FLÄCHEN)
+           - Seitenhintergrund (Body): #dbeafe (zartes Eisblau / Himmelblau)
+           - Kopfbereich (Header): #071a36 (tiefes Dunkelblau)
+           - Fußbereich (Footer): #1d4ed8 (kräftiges Blau)
+           - Karten, Boxen, Kacheln, Inputs, Modals: abgestuftes Hell-/Himmelblau
+             (#eff6ff, #cfe2ff, #b8d4fc, #9ec5fb)
+           - Primäre Buttons: #1e40af / #2563eb mit #eff6ff Schrift
+           - Haupttext: #071a36 mit hohem Kontrast
+           ===================================================================== */
+        :root {
+            --bg-page: #dbeafe;
+            --header-navy: #071a36;
+            --footer-blue: #1d4ed8;
+
+            /* Abgestufte Hellblau- & Himmelblau-Flächen statt Weiß */
+            --surface-1: #eff6ff;
+            --surface-2: #cfe2ff;
+            --surface-3: #b8d4fc;
+            --surface-4: #9ec5fb;
+
+            /* Text & Kontraste */
+            --ink-primary: #071a36;
+            --ink-secondary: #1e3a8a;
+            --ink-on-royal: #eff6ff;
+
+            /* Primär- & Sekundär-Buttons */
+            --btn-primary-bg: #1e40af;
+            --btn-primary-hover: #2563eb;
+            --btn-secondary-bg: #b8d4fc;
+            --btn-secondary-hover: #9ec5fb;
+
+            /* Rahmen & Statusflächen in Blautönen */
+            --border-soft: #93c5fd;
+            --border-mid: #60a5fa;
+            --border-strong: #3b82f6;
+
+            --status-ok-bg: #bfdbfe;
+            --status-ok-border: #2563eb;
+            --status-ok-text: #071a36;
+
+            --status-warn-bg: #cfe2ff;
+            --status-warn-border: #1e40af;
+            --status-warn-text: #071a36;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--ink-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           KOPFBEREICH (TIEFES DUNKELBLAU #071a36)
+           ===================================================================== */
+        .site-header {
+            background-color: var(--header-navy);
+            color: var(--ink-on-royal);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 6px 20px rgba(7, 26, 54, 0.28);
+            border-bottom: 1px solid #1e3a8a;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 0 10px;
+        }
+
+        .brand-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent;
+            border: none;
+            color: var(--ink-on-royal);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: var(--surface-2);
+            color: var(--header-navy);
+            border: 1px solid var(--border-mid);
+            font-weight: 800;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            display: block;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--ink-on-royal);
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 12px;
+            color: var(--surface-2);
+            margin-top: 2px;
+        }
+
+        .header-support {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background-color: #0f2952;
+            border: 1px solid #2563eb;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: var(--ink-on-royal);
+        }
+
+        .header-support a {
+            font-weight: 700;
+            color: var(--ink-on-royal);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .mini-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: var(--btn-primary-bg);
+            color: var(--ink-on-royal);
+            border: 1px solid #3b82f6;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .mini-copy-btn:hover {
+            background-color: var(--btn-primary-hover);
+        }
+
+        /* 4-Schritte-Navigation */
+        .step-nav {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            padding: 6px 0 14px;
+        }
+
+        @media (max-width: 720px) {
+            .step-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .step-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 1px solid #1e3a8a;
+            background-color: #0e264b;
+            color: var(--surface-2);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .step-nav-btn:hover:not(:disabled) {
+            background-color: #16376b;
+            color: var(--ink-on-royal);
+            border-color: #3b82f6;
+        }
+
+        .step-nav-btn.is-active {
+            background-color: var(--surface-2);
+            color: var(--header-navy);
+            border-color: var(--surface-3);
+            box-shadow: 0 2px 10px rgba(7, 26, 54, 0.25);
+        }
+
+        .step-nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background-color: #1e3a8a;
+            color: var(--ink-on-royal);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-nav-btn.is-active .step-num {
+            background-color: var(--header-navy);
+            color: var(--ink-on-royal);
+        }
+
+        /* =====================================================================
+           HAUPTBEREICH & HELLBLAU-FLÄCHEN
+           ===================================================================== */
+        .main-content {
+            flex: 1;
+            padding: 32px 0 44px;
+        }
+
+        .step-section {
+            animation: fadeInStep 0.24s ease-out;
+        }
+
+        @keyframes fadeInStep {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background-color: var(--surface-1);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(7, 26, 54, 0.08);
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                padding: 34px;
+            }
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--surface-2);
+            color: var(--ink-secondary);
+            border: 1px solid var(--border-mid);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.16;
+            color: var(--ink-primary);
+        }
+
+        h2 {
+            font-size: clamp(20px, 2.5vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .muted {
+            color: var(--ink-secondary);
+        }
+
+        /* Buttons (Primär Königsblau mit #eff6ff Schrift; Sekundär Himmelblau) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px 20px;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--ink-on-royal);
+            border-color: #1d4ed8;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--btn-primary-hover);
+            border-color: #1e40af;
+        }
+
+        .btn-secondary {
+            background-color: var(--btn-secondary-bg);
+            color: var(--ink-primary);
+            border-color: var(--border-mid);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--btn-secondary-hover);
+            border-color: var(--border-strong);
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 12px;
+            border-radius: 10px;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Grid-Layouts */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .two-col-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid,
+            .three-col,
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .two-col-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stack-lg > * + * {
+            margin-top: 24px;
+        }
+
+        .stack-md > * + * {
+            margin-top: 14px;
+        }
+
+        .stack-sm > * + * {
+            margin-top: 8px;
+        }
+
+        /* Seite 1 Elemente in abgestuften Blautönen */
+        .about-box {
+            background-color: var(--surface-2);
+            border: 1.5px solid var(--border-mid);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .kpi-box {
+            background-color: var(--surface-3);
+            border: 1px solid var(--border-mid);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .kpi-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--btn-primary-bg);
+            display: block;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .tech-pill {
+            background-color: var(--surface-2);
+            border: 1px solid var(--border-mid);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .tech-pill strong {
+            display: block;
+            font-size: 13px;
+            color: var(--ink-primary);
+        }
+
+        .tech-pill span {
+            display: block;
+            font-size: 11px;
+            color: var(--ink-secondary);
+        }
+
+        .project-card {
+            background-color: var(--surface-2);
+            border: 1.5px solid var(--border-mid);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--surface-3);
+            color: var(--ink-primary);
+            border: 1px solid var(--border-mid);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-mid);
+            font-size: 12px;
+            color: var(--ink-secondary);
+            font-weight: 600;
+        }
+
+        /* Seite 2 Pakete (keine Add-ons, hellblaue Kartenflächen) */
+        .package-card {
+            background-color: var(--surface-1);
+            border: 2px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+            position: relative;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+
+        .package-card.is-selected {
+            background-color: var(--surface-2);
+            border-color: var(--btn-primary-bg);
+            box-shadow: 0 10px 26px rgba(30, 64, 175, 0.16);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--header-navy);
+            color: var(--ink-on-royal);
+            border: 1px solid #3b82f6;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .price-line {
+            padding: 14px 0;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .price-amount {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--ink-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+            font-size: 13.5px;
+            color: var(--ink-primary);
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .check-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background-color: var(--surface-3);
+            color: var(--btn-primary-bg);
+            border: 1px solid var(--border-mid);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Seite 3 Eingabefelder & Zahlungsarten in Blautönen */
+        .field-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .input-control,
+        .textarea-control {
+            width: 100%;
+            background-color: var(--surface-2);
+            border: 1.5px solid var(--border-mid);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 14px;
+            color: var(--ink-primary);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .input-control::placeholder,
+        .textarea-control::placeholder {
+            color: #3b5998;
+            opacity: 0.85;
+        }
+
+        .input-control:focus,
+        .textarea-control:focus {
+            outline: none;
+            background-color: var(--surface-3);
+            border-color: var(--btn-primary-bg);
+        }
+
+        .textarea-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .domain-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .domain-result {
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1.5px solid transparent;
+        }
+
+        .domain-result.is-ok {
+            background-color: var(--status-ok-bg);
+            border-color: var(--status-ok-border);
+            color: var(--status-ok-text);
+        }
+
+        .domain-result.is-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            color: var(--status-warn-text);
+        }
+
+        .payment-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 15px;
+            border: 2px solid var(--border-soft);
+            background-color: var(--surface-2);
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .payment-option.is-selected {
+            border-color: var(--btn-primary-bg);
+            background-color: var(--surface-3);
+        }
+
+        .payment-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .payment-left input[type="radio"] {
+            margin-top: 3px;
+            accent-color: var(--btn-primary-bg);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .visa-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--header-navy);
+            color: var(--ink-on-royal);
+            border: 1px solid #3b82f6;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 0.08em;
+            font-size: 12px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .pay-chip {
+            background-color: var(--surface-4);
+            color: var(--ink-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-sticky {
+            position: sticky;
+            top: 118px;
+        }
+
+        @media (max-width: 900px) {
+            .summary-sticky {
+                position: static;
+            }
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-top: 14px;
+            margin-top: 8px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .summary-total-val {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--btn-primary-bg);
+        }
+
+        .feedback-box {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--status-warn-bg);
+            border: 1.5px solid var(--status-warn-border);
+            color: var(--status-warn-text);
+        }
+
+        /* Seite 4 Danke-Seite in Blautönen */
+        .thanks-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .thanks-header {
+            text-align: center;
+        }
+
+        .thanks-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background-color: var(--surface-3);
+            color: var(--btn-primary-bg);
+            border: 1.5px solid var(--border-mid);
+            font-size: 24px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .status-banner {
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1.5px solid var(--border-mid);
+            background-color: var(--surface-2);
+            color: var(--ink-primary);
+        }
+
+        .status-banner.is-sent {
+            background-color: var(--status-ok-bg);
+            border-color: var(--status-ok-border);
+            color: var(--status-ok-text);
+        }
+
+        .status-banner.is-fallback {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            color: var(--status-warn-text);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-box {
+            background-color: var(--surface-3);
+            border: 1px solid var(--border-mid);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            margin-bottom: 3px;
+        }
+
+        .detail-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink-primary);
+            word-break: break-word;
+        }
+
+        .wishes-box {
+            background-color: var(--surface-3);
+            border: 1px solid var(--border-mid);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 13.5px;
+            white-space: pre-line;
+            color: var(--ink-primary);
+        }
+
+        .thanks-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        /* =====================================================================
+           FUBBEREICH (KRÄFTIGES BLAU #1d4ed8)
+           ===================================================================== */
+        .site-footer {
+            background-color: var(--footer-blue);
+            color: var(--ink-on-royal);
+            padding: 20px 0;
+            margin-top: auto;
+            border-top: 1px solid #3b82f6;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            font-size: 13px;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-mail-link {
+            font-weight: 700;
+            color: var(--ink-on-royal);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .footer-copy-btn {
+            background-color: var(--header-navy);
+            color: var(--ink-on-royal);
+            border: 1px solid #93c5fd;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .footer-copy-btn:hover {
+            background-color: #0f2952;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .link-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink-on-royal);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        /* =====================================================================
+           MODALS IN BLAUTÖNEN (KEIN REINES WEISS)
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(7, 26, 54, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-card {
+            background-color: var(--surface-1);
+            border: 2px solid var(--border-mid);
+            border-radius: 20px;
+            max-width: 540px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(7, 26, 54, 0.35);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-soft);
+            margin-bottom: 14px;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background-color: var(--surface-3);
+            color: var(--ink-primary);
+            border: 1px solid var(--border-mid);
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .close-btn:hover {
+            background-color: var(--surface-4);
+        }
+
+        .modal-body {
+            font-size: 13.5px;
+            color: var(--ink-secondary);
+            max-height: 62vh;
+            overflow-y: auto;
+        }
+
+        .modal-body p + p {
+            margin-top: 10px;
+        }
+
+        .modal-body ul {
+            margin-top: 10px;
+            padding-left: 18px;
+            color: var(--ink-primary);
+        }
+
+        .modal-body li + li {
+            margin-top: 6px;
+        }
+
+        .modal-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 14px;
+            margin-top: 16px;
+            border-top: 1px solid var(--border-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         KOPFBEREICH (TIEFES DUNKELBLAU #071a36)
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <button type="button" class="brand-btn" onclick="goToStep(1)">
+                    <span class="brand-mark">V</span>
+                    <span>
+                        <span class="brand-name">Vexora</span>
+                        <span class="brand-sub">Webdesign &amp; Digitale Lösungen</span>
+                    </span>
+                </button>
+
+                <div class="header-support">
+                    <span>Support:</span>
+                    <a href="mailto:busnessvexora9@gmail.com">busnessvexora9@gmail.com</a>
+                    <button type="button" class="mini-copy-btn" onclick="copySupportEmail(this)">
+                        <span class="copy-label">Kopieren</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="step-nav" aria-label="4-Schritte-Navigation">
+                <button type="button" id="nav-step-1" class="step-nav-btn is-active" onclick="goToStep(1)">
+                    <span class="step-num">1</span>
+                    <span>1. Hauptseite</span>
+                </button>
+                <button type="button" id="nav-step-2" class="step-nav-btn" onclick="goToStep(2)">
+                    <span class="step-num">2</span>
+                    <span>2. Produkte</span>
+                </button>
+                <button type="button" id="nav-step-3" class="step-nav-btn" onclick="goToStep(3)">
+                    <span class="step-num">3</span>
+                    <span>3. Preis &amp; Zahlung</span>
+                </button>
+                <button type="button" id="nav-step-4" class="step-nav-btn" onclick="handleStep4Click()" disabled>
+                    <span class="step-num">4</span>
+                    <span>4. Danke</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HAUPTBEREICH (4 SCHRITTE SEITE FÜR SEITE)
+         ===================================================================== -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- ---------------------------------------------------------------
+                 SEITE 1: HAUPTSEITE & ÜBER VEXORA
+                 --------------------------------------------------------------- -->
+            <section id="step-1" class="step-section stack-lg">
+                <div class="card">
+                    <div class="hero-grid">
+                        <div class="stack-md">
+                            <span class="eyebrow">Schritt 1 von 4 • Hauptseite &amp; Über Vexora</span>
+                            <h1>Moderne Websites von Vexora – klar aufgebaut, fair kalkuliert.</h1>
+                            <p class="muted">
+                                <strong>Vexora</strong> entwickelt maßgeschneiderte Websites, Unternehmensauftritte und Online-Shops für Selbstständige, Marken und Betriebe. Unsere Mission ist es, deine Ideen ohne komplizierte Umwege in einen schnellen, vertrauenswürdigen Auftritt im Netz zu verwandeln.
+                            </p>
+                            <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+                                <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+                                    <span>Weiter zu den Produkten -&gt;</span>
+                                </button>
+                                <a href="mailto:busnessvexora9@gmail.com" class="btn btn-secondary">
+                                    <span>Support: busnessvexora9@gmail.com</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="about-box">
+                            <h3>Über Vexora</h3>
+                            <p class="muted" style="font-size:13.5px; margin-top:6px;">
+                                Wir arbeiten strukturiert und transparent: Zuerst wählst du dein Paket, anschließend prüfst du deine Wunschdomain, trägst deine Projekt-Wünsche ein und wählst deine Zahlungsart.
+                            </p>
+                            <div class="kpi-row">
+                                <div class="kpi-box">
+                                    <span class="kpi-val">ab 249 €</span>
+                                    <span class="kpi-label">Klarer Festpreis-Einstieg</span>
+                                </div>
+                                <div class="kpi-box">
+                                    <span class="kpi-val">4 Schritte</span>
+                                    <span class="kpi-label">Geführte Bestellung</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arbeitsweise in 3 Schritten, Technologie-Stack sowie Domain & Hosting -->
+                <div class="three-col">
+                    <div class="card stack-md">
+                        <h3>Arbeitsweise in 3 Schritten</h3>
+                        <p class="muted" style="font-size:13.5px;">
+                            Jedes Projekt bei Vexora folgt einem klaren Ablauf von der Idee bis zum fertigen Auftritt:
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">1</span><span><strong>Paket &amp; Wünsche klären:</strong> Du wählst ein Paket und beschreibst Design, Texte und Ziele.</span></li>
+                            <li><span class="check-dot">2</span><span><strong>Domain &amp; Struktur:</strong> Wir prüfen deine Wunschdomain und bauen alle Seiten sauber auf.</span></li>
+                            <li><span class="check-dot">3</span><span><strong>Feinschliff &amp; Start:</strong> Nach deiner Freigabe geht deine Website startklar online.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="card stack-md">
+                        <h3>Technologie-Stack</h3>
+                        <p class="muted" style="font-size:13.5px;">
+                            Je nach Projektanforderung setzen wir auf bewährte Builder oder sauberen Code:
+                        </p>
+                        <div class="tech-grid">
+                            <div class="tech-pill">
+                                <strong>WordPress</strong>
+                                <span>CMS &amp; Shops</span>
+                            </div>
+                            <div class="tech-pill">
+                                <strong>Webflow</strong>
+                                <span>Visuelles Webdesign</span>
+                            </div>
+                            <div class="tech-pill">
+                                <strong>Framer</strong>
+                                <span>Landingpages &amp; Motion</span>
+                            </div>
+                            <div class="tech-pill">
+                                <strong>HTML / CSS / JS</strong>
+                                <span>Eigener Code</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stack-md">
+                        <h3>Domain &amp; Hosting-Service</h3>
+                        <p class="muted" style="font-size:13.5px;">
+                            Damit deine Seite wie <strong>meinbusiness.de</strong> zuverlässig erreichbar ist, unterstützen wir dich bei Domain und Hosting:
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">✓</span><span>Live-Wunschdomain-Check auf Seite 3</span></li>
+                            <li><span class="check-dot">✓</span><span>Einrichtung auf deinem Hosting oder Vexora-Service</span></li>
+                            <li><span class="check-dot">✓</span><span>SSL-Sicherheit &amp; mobile Optimierung</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3 Beispiel-Projekte mit klickbarem Detail-Modal -->
+                <div class="card stack-md">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                        <div>
+                            <h2>Beispiel-Projekte</h2>
+                            <p class="muted" style="font-size:13.5px;">Klicke auf „Details ansehen“, um die Projekt-Vorschau im Modal zu öffnen.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+                            <span>Weiter zu den Produkten -&gt;</span>
+                        </button>
+                    </div>
+
+                    <div class="three-col">
+                        <div class="project-card">
+                            <div>
+                                <span class="tag">Starter One-Pager</span>
+                                <h3>Studio Klarheit – Coaching</h3>
+                                <p class="muted" style="font-size:13px; margin-top:6px;">
+                                    Strukturierter Einseiter mit klarem Nutzenversprechen, Ablauf und direktem Kontaktbereich.
+                                </p>
+                            </div>
+                            <div class="project-footer">
+                                <span>Framer &amp; Responsiv</span>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('coaching')">
+                                    Details ansehen
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div>
+                                <span class="tag">Business Website</span>
+                                <h3>Bau &amp; Haustechnik Nord</h3>
+                                <p class="muted" style="font-size:13px; margin-top:6px;">
+                                    Mehrseitige Unternehmenswebsite mit Leistungsübersicht, Projektgalerie und Anfrageformular.
+                                </p>
+                            </div>
+                            <div class="project-footer">
+                                <span>WordPress &amp; SEO</span>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('bau')">
+                                    Details ansehen
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div>
+                                <span class="tag">Online-Shop &amp; Custom Pro</span>
+                                <h3>Rösterei &amp; Feinkost Contor</h3>
+                                <p class="muted" style="font-size:13px; margin-top:6px;">
+                                    Übersichtlicher Online-Shop mit Varianten, Warenkorb und Zahlungsarten inklusive VISA.
+                                </p>
+                            </div>
+                            <div class="project-footer">
+                                <span>Shop &amp; Custom JS</span>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('shop')">
+                                    Details ansehen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------------------
+                 SEITE 2: PRODUKTE & PAKETE (OHNE ADD-ONS)
+                 --------------------------------------------------------------- -->
+            <section id="step-2" class="step-section stack-lg hidden">
+                <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+                    <div>
+                        <span class="eyebrow">Schritt 2 von 4 • Produkte &amp; Pakete (ohne Add-ons)</span>
+                        <h1>Unsere Website-Pakete</h1>
+                        <p class="muted" style="font-size:14px; margin-top:4px;">
+                            Wähle eines der drei Pakete – komplett ohne Add-ons. Ein Klick auf ein Paket führt direkt zu Seite 3.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="goToStep(1)">
+                            <span>&lt;- Zurück</span>
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="goToStep(3)">
+                            <span>Weiter zu Preis &amp; Zahlung -&gt;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="three-col">
+                    <!-- Paket 1: Starter One-Pager (249 €) -->
+                    <article id="pkg-starter" class="package-card">
+                        <div class="stack-md">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="tag" style="margin:0;">Einstieg</span>
+                                <span class="muted" style="font-size:12px;">Ca. 4–6 Tage</span>
+                            </div>
+                            <div>
+                                <h2>Starter One-Pager</h2>
+                                <p class="muted" style="font-size:13.5px; margin-top:4px;">
+                                    Klarer Einseiter für Selbstständige, Gründer und lokale Angebote.
+                                </p>
+                            </div>
+                            <div class="price-line">
+                                <span class="price-amount">249 €</span>
+                                <span class="muted" style="font-size:13px;">einmalig</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li><span class="check-dot">✓</span><span>Startseite mit allen wichtigen Bereichen</span></li>
+                                <li><span class="check-dot">✓</span><span>Responsives Layout für Handy, Tablet &amp; Desktop</span></li>
+                                <li><span class="check-dot">✓</span><span>Kontaktbereich &amp; klare Navigation</span></li>
+                                <li><span class="check-dot">✓</span><span>Saubere Einbindung von Impressum &amp; Datenschutz</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="selectPackageAndGo('starter')">
+                            <span>Starter One-Pager wählen -&gt;</span>
+                        </button>
+                    </article>
+
+                    <!-- Paket 2: Business Website (590 €) -->
+                    <article id="pkg-business" class="package-card is-selected">
+                        <span class="popular-badge">Beliebtes Paket</span>
+                        <div class="stack-md">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="tag" style="margin:0;">Unternehmen</span>
+                                <span class="muted" style="font-size:12px;">Ca. 7–12 Tage</span>
+                            </div>
+                            <div>
+                                <h2>Business Website</h2>
+                                <p class="muted" style="font-size:13.5px; margin-top:4px;">
+                                    Mehrseitige Unternehmenswebsite für Leistungen, Über uns und Kontakt.
+                                </p>
+                            </div>
+                            <div class="price-line">
+                                <span class="price-amount">590 €</span>
+                                <span class="muted" style="font-size:13px;">einmalig</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li><span class="check-dot">✓</span><span>Bis zu 6 individuell gestaltete Seiten</span></li>
+                                <li><span class="check-dot">✓</span><span>SEO-freundliche Überschriften &amp; Struktur</span></li>
+                                <li><span class="check-dot">✓</span><span>Anfrageformular &amp; klare Nutzerführung</span></li>
+                                <li><span class="check-dot">✓</span><span>Abstimmung vor der Veröffentlichung</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="selectPackageAndGo('business')">
+                            <span>Business Website wählen -&gt;</span>
+                        </button>
+                    </article>
+
+                    <!-- Paket 3: Online-Shop & Custom Pro (1.190 €) -->
+                    <article id="pkg-pro" class="package-card">
+                        <div class="stack-md">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="tag" style="margin:0;">Shop &amp; Custom</span>
+                                <span class="muted" style="font-size:12px;">Ca. 12–20 Tage</span>
+                            </div>
+                            <div>
+                                <h2>Online-Shop &amp; Custom Pro</h2>
+                                <p class="muted" style="font-size:13.5px; margin-top:4px;">
+                                    Maßgeschneiderter Online-Shop oder individuelle Lösung mit Sonderwünschen.
+                                </p>
+                            </div>
+                            <div class="price-line">
+                                <span class="price-amount">1.190 €</span>
+                                <span class="muted" style="font-size:13px;">einmalig</span>
+                            </div>
+                            <ul class="feature-list">
+                                <li><span class="check-dot">✓</span><span>Produktübersicht, Warenkorb &amp; Bestellablauf</span></li>
+                                <li><span class="check-dot">✓</span><span>Individuelle Sektionen &amp; Sonderfunktionen</span></li>
+                                <li><span class="check-dot">✓</span><span>Performance-Optimierung &amp; saubere Struktur</span></li>
+                                <li><span class="check-dot">✓</span><span>Persönliche Begleitung durch Vexora</span></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-block" onclick="selectPackageAndGo('pro')">
+                            <span>Online-Shop &amp; Custom Pro wählen -&gt;</span>
+                        </button>
+                    </article>
+                </div>
+
+                <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+                    <span class="muted" style="font-size:13px; font-weight:600;">
+                        Keine Add-ons enthalten – auf Seite 3 folgen Preisübersicht, Wunschdomain, Projekt-Wünsche und Zahlungsart.
+                    </span>
+                    <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+                        <span>Weiter zu Preis &amp; Zahlung -&gt;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------------------
+                 SEITE 3: PREISÜBERSICHT, LIVE-WUNSCHDOMAIN-CHECK, WÜNSCHE & ZAHLUNG
+                 --------------------------------------------------------------- -->
+            <section id="step-3" class="step-section stack-lg hidden">
+                <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+                    <div>
+                        <span class="eyebrow">Schritt 3 von 4 • Preis, Wunschdomain, Projekt-Wünsche &amp; Zahlung</span>
+                        <h1>Preisübersicht, Wünsche &amp; Zahlung</h1>
+                        <p class="muted" style="font-size:14px; margin-top:4px;">
+                            Vervollständige deine Angaben und sende deine Bestellung direkt an Vexora.
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="goToStep(2)">
+                        <span>&lt;- Paket ändern</span>
+                    </button>
+                </div>
+
+                <div class="checkout-grid">
+                    <div class="stack-lg">
+                        <!-- Kundendaten, Live-Wunschdomain-Check & Projekt-Wünsche -->
+                        <div class="card stack-md">
+                            <h2>Kundendaten, Wunschdomain &amp; Projekt-Wünsche</h2>
+
+                            <div class="two-col-form">
+                                <div class="field-group">
+                                    <label for="order-name">Name *</label>
+                                    <input type="text" id="order-name" class="input-control" placeholder="Max Mustermann" required>
+                                </div>
+                                <div class="field-group">
+                                    <label for="order-email">E-Mail-Adresse *</label>
+                                    <input type="email" id="order-email" class="input-control" placeholder="kunde@beispiel.de" required>
+                                </div>
+                            </div>
+
+                            <div class="two-col-form">
+                                <div class="field-group">
+                                    <label for="order-company">Firma (optional)</label>
+                                    <input type="text" id="order-company" class="input-control" placeholder="z. B. Mustermann GmbH">
+                                </div>
+                                <div class="field-group">
+                                    <label for="order-domain">Live-Wunschdomain-Check</label>
+                                    <div class="domain-row">
+                                        <input type="text" id="order-domain" class="input-control" placeholder="meinbusiness.de" oninput="checkDomainLive(false)">
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="checkDomainLive(true)">Prüfen</button>
+                                    </div>
+                                    <div id="domain-status-box" class="domain-result hidden"></div>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="order-wishes">Projekt-Wünsche</label>
+                                <textarea id="order-wishes" class="textarea-control" placeholder="Welche Farben, Seiten, Texte, Beispiel-Links oder besonderen Funktionen wünschst du dir?"></textarea>
+                            </div>
+
+                            <div id="order-feedback" class="feedback-box hidden"></div>
+                        </div>
+
+                        <!-- Zahlungsmöglichkeiten inklusive prominentem VISA-Badge -->
+                        <div class="card stack-md">
+                            <h2>Zahlungsart auswählen</h2>
+                            <div class="payment-list" id="payment-list">
+                                <label id="pay-label-visa" class="payment-option is-selected" onclick="selectPayment('visa')">
+                                    <div class="payment-left">
+                                        <input type="radio" name="payment" value="visa" checked>
+                                        <div>
+                                            <div>
+                                                <strong style="font-size:14px;">VISA / Kreditkarte</strong>
+                                                <span class="visa-badge">VISA</span>
+                                            </div>
+                                            <p class="muted" style="font-size:12.5px; margin-top:3px;">
+                                                Schnelle Kartenzahlung mit VISA.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label id="pay-label-sepa" class="payment-option" onclick="selectPayment('sepa')">
+                                    <div class="payment-left">
+                                        <input type="radio" name="payment" value="sepa">
+                                        <div>
+                                            <strong style="font-size:14px;">SEPA-Banküberweisung</strong>
+                                            <p class="muted" style="font-size:12.5px; margin-top:3px;">
+                                                Auf Rechnung: 50 % Anzahlung zu Projektstart, 50 % bei Fertigstellung.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="pay-chip">50 / 50</span>
+                                </label>
+
+                                <label id="pay-label-paypal" class="payment-option" onclick="selectPayment('paypal')">
+                                    <div class="payment-left">
+                                        <input type="radio" name="payment" value="paypal">
+                                        <div>
+                                            <strong style="font-size:14px;">PayPal / Apple Pay</strong>
+                                            <p class="muted" style="font-size:12.5px; margin-top:3px;">
+                                                Bequeme digitale Zahlung über PayPal oder Apple Pay.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="pay-chip">PayPal</span>
+                                </label>
+
+                                <label id="pay-label-lastschrift" class="payment-option" onclick="selectPayment('lastschrift')">
+                                    <div class="payment-left">
+                                        <input type="radio" name="payment" value="lastschrift">
+                                        <div>
+                                            <strong style="font-size:14px;">SEPA-Lastschrift</strong>
+                                            <p class="muted" style="font-size:12.5px; margin-top:3px;">
+                                                Einzug per SEPA-Lastschrift nach Abstimmung.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="pay-chip">SEPA</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rechte Spalte: Preisübersicht des gewählten Pakets -->
+                    <aside class="card summary-sticky stack-md">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-soft);">
+                            <h2>Preisübersicht</h2>
+                            <button type="button" class="link-btn" style="color:var(--btn-primary-bg);" onclick="goToStep(2)">Paket wechseln</button>
+                        </div>
+
+                        <div>
+                            <div class="summary-row">
+                                <span class="muted">Gewähltes Paket</span>
+                                <strong id="sum-pkg-name">Business Website</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span class="muted">Lieferzeit</span>
+                                <span id="sum-pkg-time" style="font-weight:700;">Ca. 7–12 Tage</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="muted">Wunschdomain</span>
+                                <span id="sum-domain" style="font-weight:700; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nicht angegeben</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="muted">Zahlungsart</span>
+                                <strong id="sum-payment" style="color:var(--btn-primary-bg);">VISA / Kreditkarte</strong>
+                            </div>
+                        </div>
+
+                        <div class="summary-total">
+                            <div>
+                                <strong style="display:block; font-size:14px;">Gesamtpreis</strong>
+                                <span class="muted" style="font-size:11.5px;">Einmalig, ohne Add-ons</span>
+                            </div>
+                            <span id="sum-total" class="summary-total-val">590 €</span>
+                        </div>
+
+                        <button type="button" id="submit-order-btn" class="btn btn-primary btn-block" onclick="submitOrder()">
+                            <span id="submit-order-label">Jetzt verbindlich bestellen</span>
+                        </button>
+
+                        <p class="muted" style="font-size:11.5px; text-align:center;">
+                            Versand an <strong>busnessvexora9@gmail.com</strong>
+                        </p>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------------------
+                 SEITE 4: DANKE-SEITE
+                 --------------------------------------------------------------- -->
+            <section id="step-4" class="step-section thanks-wrap hidden">
+                <div class="card stack-lg">
+                    <div class="thanks-header stack-sm">
+                        <div class="thanks-icon">✓</div>
+                        <span class="eyebrow" style="margin:0 auto 6px;">Schritt 4 von 4 • Bestätigung</span>
+                        <h1>Danke, dass du bei Vexora bestellt hast!</h1>
+                        <p class="muted" style="font-size:14px;">
+                            Vielen Dank, <strong id="thanks-customer">Kunde</strong>! Deine Bestellung wurde erfasst und an Vexora übermittelt.
+                        </p>
+                    </div>
+
+                    <div id="thanks-status-banner" class="status-banner">
+                        Deine Bestelldaten und Projekt-Wünsche werden an <strong>busnessvexora9@gmail.com</strong> gesendet.
+                    </div>
+
+                    <div class="about-box stack-md">
+                        <h3>Vollständige Bestellübersicht</h3>
+
+                        <div class="summary-grid">
+                            <div class="detail-box">
+                                <span class="detail-label">Bestellnummer</span>
+                                <span id="thanks-order-id" class="detail-val">#VX-0000</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="detail-label">Paket</span>
+                                <span id="thanks-pkg" class="detail-val">Business Website</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="detail-label">Preis</span>
+                                <span id="thanks-price" class="detail-val" style="color:var(--btn-primary-bg);">590 € einmalig</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="detail-label">Zahlungsart</span>
+                                <span id="thanks-payment" class="detail-val">VISA / Kreditkarte</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="detail-label">Wunschdomain</span>
+                                <span id="thanks-domain" class="detail-val">Nicht angegeben</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="detail-label">Kontakt &amp; Firma</span>
+                                <span id="thanks-contact" class="detail-val">–</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="detail-label">Projekt-Wünsche</span>
+                            <div id="thanks-wishes" class="wishes-box">Keine besonderen Wünsche angegeben.</div>
+                        </div>
+                    </div>
+
+                    <div class="thanks-actions">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12.5px;">
+                            <strong>Support:</strong>
+                            <a href="mailto:busnessvexora9@gmail.com" style="color:var(--btn-primary-bg); font-weight:700; text-decoration:underline;">busnessvexora9@gmail.com</a>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="copySupportEmail(this)">
+                                <span class="copy-label">E-Mail kopieren</span>
+                            </button>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <a id="thanks-mailto-fallback" href="mailto:busnessvexora9@gmail.com" class="btn btn-secondary btn-sm">
+                                <span>Per E-Mail senden (Fallback)</span>
+                            </a>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="resetForNewOrder()">
+                                <span>Neue Bestellung</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         FUBBEREICH (KRÄFTIGES BLAU #1d4ed8)
+         ===================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <strong>Vexora</strong>
+                <span>•</span>
+                <span>Support:</span>
+                <a href="mailto:busnessvexora9@gmail.com" class="footer-mail-link">busnessvexora9@gmail.com</a>
+                <button type="button" class="footer-copy-btn" onclick="copySupportEmail(this)">
+                    <span class="copy-label">Kopieren</span>
+                </button>
+            </div>
+            <div class="footer-links">
+                <button type="button" class="link-btn" onclick="openLegalModal('impressum')">Impressum</button>
+                <button type="button" class="link-btn" onclick="openLegalModal('datenschutz')">Datenschutz</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL FÜR BEISPIEL-PROJEKTE (SEITE 1)
+         ===================================================================== -->
+    <div id="project-modal" class="modal-backdrop hidden" onclick="if (event.target === this) closeProjectModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <span id="proj-modal-tag" class="tag">Beispiel-Projekt</span>
+                    <h3 id="proj-modal-title">Projekt-Details</h3>
+                </div>
+                <button type="button" class="close-btn" aria-label="Schließen" onclick="closeProjectModal()">✕</button>
+            </div>
+            <div id="proj-modal-body" class="modal-body"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeProjectModal()">Schließen</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeProjectModal(); goToStep(2);">Zu den Produkten -&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL FÜR IMPRESSUM & DATENSCHUTZ
+         ===================================================================== -->
+    <div id="legal-modal" class="modal-backdrop hidden" onclick="if (event.target === this) closeLegalModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="legal-modal-title">Rechtliche Hinweise</h3>
+                <button type="button" class="close-btn" aria-label="Schließen" onclick="closeLegalModal()">✕</button>
+            </div>
+            <div id="legal-modal-body" class="modal-body"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeLegalModal()">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PACKAGES = {
+            starter: {
+                id: 'starter',
+                name: 'Starter One-Pager',
+                price: 249,
+                delivery: 'Ca. 4–6 Tage'
+            },
+            business: {
+                id: 'business',
+                name: 'Business Website',
+                price: 590,
+                delivery: 'Ca. 7–12 Tage'
+            },
+            pro: {
+                id: 'pro',
+                name: 'Online-Shop & Custom Pro',
+                price: 1190,
+                delivery: 'Ca. 12–20 Tage'
+            }
+        };
+
+        const PAYMENTS = {
+            visa: 'VISA / Kreditkarte',
+            sepa: 'SEPA-Banküberweisung (50 % Anzahlung / 50 % bei Fertigstellung)',
+            paypal: 'PayPal / Apple Pay',
+            lastschrift: 'SEPA-Lastschrift'
+        };
+
+        const PROJECTS = {
+            coaching: {
+                tag: 'Starter One-Pager',
+                title: 'Studio Klarheit – Coaching',
+                description: 'Moderner Einseiter für ein Coaching-Angebot mit klarer Positionierung, Ablaufbeschreibung und direktem Kontaktbereich.',
+                points: [
+                    'Klare Sektionen für Zielgruppe, Leistungen und Ablauf',
+                    'Optimiert für Smartphone, Tablet und Desktop',
+                    'Schnelle Ladezeiten und direkte Anfrage-Funktion'
+                ]
+            },
+            bau: {
+                tag: 'Business Website',
+                title: 'Bau & Haustechnik Nord',
+                description: 'Mehrseitige Firmenwebsite mit Leistungsübersicht, Projektgalerie, FAQ-Bereich und Anfrageformular.',
+                points: [
+                    'Strukturierte Unterseiten für Leistungen und Referenzen',
+                    'Suchmaschinenfreundliche Überschriften- und Seitenstruktur',
+                    'Einfache Pflege von Projekten und Kontaktdaten'
+                ]
+            },
+            shop: {
+                tag: 'Online-Shop & Custom Pro',
+                title: 'Rösterei & Feinkost Contor',
+                description: 'Übersichtlicher Online-Shop mit Produktvarianten, Warenkorb und modernen Zahlungsarten inklusive VISA.',
+                points: [
+                    'Produktkarten mit Varianten und klaren Preisangaben',
+                    'Strukturierter Warenkorb- und Bestellablauf',
+                    'Unterstützung für gängige Zahlungsarten inklusive VISA'
+                ]
+            }
+        };
+
+        const state = {
+            step: 1,
+            pkg: 'business',
+            payment: 'visa',
+            ordered: false
+        };
+
+        function goToStep(stepNum) {
+            if (stepNum === 4 && !state.ordered) return;
+            state.step = stepNum;
+
+            for (let i = 1; i <= 4; i++) {
+                const section = document.getElementById('step-' + i);
+                const navBtn = document.getElementById('nav-step-' + i);
+
+                if (section) {
+                    section.classList.toggle('hidden', i !== stepNum);
+                }
+
+                if (navBtn) {
+                    navBtn.classList.toggle('is-active', i === stepNum);
+                    if (i === 4) {
+                        navBtn.disabled = !state.ordered;
+                    }
+                }
+            }
+
+            updateSummary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleStep4Click() {
+            if (state.ordered) {
+                goToStep(4);
+            }
+        }
+
+        function selectPackageAndGo(pkgKey) {
+            if (!PACKAGES[pkgKey]) return;
+            state.pkg = pkgKey;
+            renderPackageSelection();
+            updateSummary();
+            goToStep(3);
+        }
+
+        function renderPackageSelection() {
+            Object.keys(PACKAGES).forEach((key) => {
+                const card = document.getElementById('pkg-' + key);
+                if (card) {
+                    card.classList.toggle('is-selected', key === state.pkg);
+                }
+            });
+        }
+
+        function selectPayment(payKey) {
+            if (!PAYMENTS[payKey]) return;
+            state.payment = payKey;
+
+            const radio = document.querySelector('input[name="payment"][value="' + payKey + '"]');
+            if (radio) radio.checked = true;
+
+            Object.keys(PAYMENTS).forEach((key) => {
+                const label = document.getElementById('pay-label-' + key);
+                if (label) {
+                    label.classList.toggle('is-selected', key === payKey);
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Live-Wunschdomain-Check (prüft Format und Endung)
+        function checkDomainLive(normalizeField) {
+            const input = document.getElementById('order-domain');
+            const box = document.getElementById('domain-status-box');
+            if (!input || !box) return;
+
+            const raw = input.value.trim().toLowerCase();
+            updateSummary();
+
+            if (!raw) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const cleaned = raw
+                .replace(/^https?:\/\//, '')
+                .replace(/^www\./, '')
+                .split('/')[0]
+                .split('?')[0];
+
+            if (normalizeField && cleaned) {
+                input.value = cleaned;
+                updateSummary();
+            }
+
+            const domainRegex = /^(?!-)[a-z0-9-]{1,63}(?<!-)(\.[a-z]{2,24})+$/;
+            if (domainRegex.test(cleaned)) {
+                const parts = cleaned.split('.');
+                const tld = '.' + parts[parts.length - 1];
+                box.textContent = 'Format gültig: „' + cleaned + '“ (Endung ' + tld + ') – wird als Wunschdomain für dein Vexora-Projekt vorgemerkt.';
+                box.className = 'domain-result is-ok';
+            } else {
+                box.textContent = 'Bitte prüfe Format und Endung (z. B. meinbusiness.de, .com oder .io).';
+                box.className = 'domain-result is-warn';
+            }
+        }
+
+        function updateSummary() {
+            const pkg = PACKAGES[state.pkg] || PACKAGES.business;
+            const formatted = pkg.price.toLocaleString('de-DE') + ' €';
+            const domainVal = document.getElementById('order-domain')?.value.trim();
+
+            document.getElementById('sum-pkg-name').textContent = pkg.name;
+            document.getElementById('sum-pkg-time').textContent = pkg.delivery;
+            document.getElementById('sum-domain').textContent = domainVal || 'Nicht angegeben';
+            document.getElementById('sum-payment').textContent = PAYMENTS[state.payment];
+            document.getElementById('sum-total').textContent = formatted;
+        }
+
+        function showOrderFeedback(msg) {
+            const box = document.getElementById('order-feedback');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        async function submitOrder() {
+            const nameInput = document.getElementById('order-name');
+            const emailInput = document.getElementById('order-email');
+            const companyInput = document.getElementById('order-company');
+            const domainInput = document.getElementById('order-domain');
+            const wishesInput = document.getElementById('order-wishes');
+            const feedback = document.getElementById('order-feedback');
+            const btn = document.getElementById('submit-order-btn');
+            const btnLabel = document.getElementById('submit-order-label');
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const company = companyInput.value.trim();
+            const domain = domainInput.value.trim();
+            const wishes = wishesInput.value.trim();
+
+            if (!name) {
+                showOrderFeedback('Bitte gib deinen Namen ein.');
+                nameInput.focus();
+                return;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showOrderFeedback('Bitte gib eine gültige E-Mail-Adresse ein.');
+                emailInput.focus();
+                return;
+            }
+
+            feedback.classList.add('hidden');
+            btn.disabled = true;
+            btnLabel.textContent = 'Wird an Vexora gesendet...';
+
+            const pkg = PACKAGES[state.pkg] || PACKAGES.business;
+            const paymentLabel = PAYMENTS[state.payment];
+            const priceText = pkg.price.toLocaleString('de-DE') + ' € einmalig';
+            const orderId = '#VX-' + Math.floor(1000 + Math.random() * 9000);
+
+            const payload = {
+                _subject: 'Neue Vexora Bestellung ' + orderId + ' – ' + pkg.name + ' (' + name + ')',
+                Bestellnummer: orderId,
+                Paket: pkg.name,
+                Preis: priceText,
+                Zahlungsart: paymentLabel,
+                Wunschdomain: domain || 'Nicht angegeben',
+                Name: name,
+                Email: email,
+                Firma: company || 'Nicht angegeben',
+                ProjektWuensche: wishes || 'Keine besonderen Wünsche angegeben'
+            };
+
+            let sentOk = false;
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/busnessvexora9@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    sentOk = data.success !== false;
+                }
+            } catch (err) {
+                sentOk = false;
+            } finally {
+                btn.disabled = false;
+                btnLabel.textContent = 'Jetzt verbindlich bestellen';
+            }
+
+            renderThankYou({
+                orderId,
+                pkgName: pkg.name,
+                priceText,
+                paymentLabel,
+                domain,
+                name,
+                email,
+                company,
+                wishes,
+                sentOk
+            });
+
+            state.ordered = true;
+            goToStep(4);
+        }
+
+        function renderThankYou(data) {
+            document.getElementById('thanks-customer').textContent = data.name;
+            document.getElementById('thanks-order-id').textContent = data.orderId;
+            document.getElementById('thanks-pkg').textContent = data.pkgName;
+            document.getElementById('thanks-price').textContent = data.priceText;
+            document.getElementById('thanks-payment').textContent = data.paymentLabel;
+            document.getElementById('thanks-domain').textContent = data.domain || 'Nicht angegeben';
+            document.getElementById('thanks-contact').textContent =
+                data.company ? (data.name + ' (' + data.company + ') • ' + data.email) : (data.name + ' • ' + data.email);
+            document.getElementById('thanks-wishes').textContent =
+                data.wishes || 'Keine besonderen Wünsche angegeben.';
+
+            const banner = document.getElementById('thanks-status-banner');
+            if (data.sentOk) {
+                banner.className = 'status-banner is-sent';
+                banner.innerHTML = 'Deine Bestellung und alle Projekt-Wünsche wurden an <strong>busnessvexora9@gmail.com</strong> übermittelt.';
+            } else {
+                banner.className = 'status-banner is-fallback';
+                banner.innerHTML = 'Falls kein Hintergrund-Versand möglich war, nutze bitte den Button <strong>„Per E-Mail senden (Fallback)“</strong>, um die Daten direkt an <strong>busnessvexora9@gmail.com</strong> zu schicken.';
+            }
+
+            const subject = 'Vexora Bestellung ' + data.orderId + ' – ' + data.pkgName + ' (' + data.name + ')';
+            const body = [
+                'Hallo Vexora-Team,',
+                '',
+                'hier sind meine Bestelldaten:',
+                'Bestellnummer: ' + data.orderId,
+                'Paket: ' + data.pkgName,
+                'Preis: ' + data.priceText,
+                'Zahlungsart: ' + data.paymentLabel,
+                'Name: ' + data.name,
+                'E-Mail: ' + data.email,
+                'Firma: ' + (data.company || 'Nicht angegeben'),
+                'Wunschdomain: ' + (data.domain || 'Nicht angegeben'),
+                '',
+                'Projekt-Wünsche:',
+                data.wishes || 'Keine besonderen Wünsche angegeben.'
+            ].join('\n');
+
+            document.getElementById('thanks-mailto-fallback').href =
+                'mailto:busnessvexora9@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        function resetForNewOrder() {
+            document.getElementById('order-name').value = '';
+            document.getElementById('order-email').value = '';
+            document.getElementById('order-company').value = '';
+            document.getElementById('order-domain').value = '';
+            document.getElementById('order-wishes').value = '';
+            document.getElementById('order-feedback').classList.add('hidden');
+            document.getElementById('domain-status-box').classList.add('hidden');
+
+            state.pkg = 'business';
+            state.ordered = false;
+            renderPackageSelection();
+            selectPayment('visa');
+            goToStep(1);
+        }
+
+        function copySupportEmail(btnEl) {
+            const mail = 'busnessvexora9@gmail.com';
+            const label = btnEl ? btnEl.querySelector('.copy-label') : null;
+            const prev = label ? label.textContent : '';
+
+            const done = () => {
+                if (label) {
+                    label.textContent = 'Kopiert';
+                    setTimeout(() => {
+                        label.textContent = prev || 'Kopieren';
+                    }, 1600);
+                }
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(mail).then(done).catch(() => {
+                    copyFallback(mail);
+                    done();
+                });
+            } else {
+                copyFallback(mail);
+                done();
+            }
+        }
+
+        function copyFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                // Ignorieren falls nicht unterstützt
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openProjectModal(key) {
+            const proj = PROJECTS[key];
+            if (!proj) return;
+
+            document.getElementById('proj-modal-tag').textContent = proj.tag;
+            document.getElementById('proj-modal-title').textContent = proj.title;
+            const items = proj.points.map((p) => '<li>' + p + '</li>').join('');
+            document.getElementById('proj-modal-body').innerHTML =
+                '<p>' + proj.description + '</p><ul>' + items + '</ul>';
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        function openLegalModal(type) {
+            const titleEl = document.getElementById('legal-modal-title');
+            const bodyEl = document.getElementById('legal-modal-body');
+
+            if (type === 'impressum') {
+                titleEl.textContent = 'Impressum – Vexora';
+                bodyEl.innerHTML =
+                    '<p><strong style="color:var(--ink-primary);">Anbieter:</strong><br>Vexora – Webdesign &amp; Digitale Lösungen</p>' +
+                    '<p><strong style="color:var(--ink-primary);">Kontakt &amp; Support:</strong><br>E-Mail: <a href="mailto:busnessvexora9@gmail.com" style="color:var(--btn-primary-bg); font-weight:700; text-decoration:underline;">busnessvexora9@gmail.com</a></p>' +
+                    '<p>Bitte ergänze vor einer öffentlichen Live-Schaltung deine vollständige ladungsfähige Anschrift sowie ggf. Steuernummer / USt-IdNr.</p>';
+            } else {
+                titleEl.textContent = 'Datenschutz – Vexora';
+                bodyEl.innerHTML =
+                    '<p><strong style="color:var(--ink-primary);">Verarbeitung deiner Angaben:</strong><br>Angaben aus dem Bestellprozess oder Kontaktanfragen an <strong style="color:var(--ink-primary);">busnessvexora9@gmail.com</strong> werden ausschließlich zur Bearbeitung deines Auftrags genutzt.</p>' +
+                    '<p><strong style="color:var(--ink-primary);">Übermittlung:</strong><br>Paketwahl, Wunschdomain, Projekt-Wünsche und Kontaktdaten werden an Vexora (<strong style="color:var(--ink-primary);">busnessvexora9@gmail.com</strong>) übermittelt.</p>';
+            }
+
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        renderPackageSelection();
+        selectPayment('visa');
+        updateSummary();
+    </script>
+</body>
+</html>
